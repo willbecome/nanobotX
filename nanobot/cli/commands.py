@@ -931,5 +931,17 @@ def provider_login(
         raise typer.Exit(1)
 
 
+# ============================================================================
+# UI Command
+# ============================================================================
+
+@app.command()
+def ui():
+    """Start the nanobot UI (Streamlit dashboard)."""
+    from nanobot.ui.app import main as launch_ui
+    console.print(f"{__logo__} Starting nanobot UI...")
+    launch_ui()
+
+
 if __name__ == "__main__":
     app()
